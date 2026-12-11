@@ -155,21 +155,19 @@ npm run reset-project
 
 ---
 
-## Docker
-
-El proyecto incluye un entorno de desarrollo containerizado:
+## Desarrollo con Docker
 
 ```bash
-# Levantar contenedor
-docker compose up --build
+docker compose up -d --build
+# Expo Web / Metro: http://localhost:8081
+docker compose logs -f app   # logs
+docker compose down          # detener
 
-# Dentro del contenedor
-npx expo start
+# Opcional: ejecutar un comando puntual dentro del contenedor
+docker compose run --rm app npx expo start --web --port 8081
 ```
 
-Puertos expuestos:
-- `8081` — Metro Bundler
-- `19000-19002` — Herramientas de desarrollo Expo
+Para probar en un dispositivo con Expo Go, usa la URL LAN que imprime Metro en los logs.
 
 ---
 
