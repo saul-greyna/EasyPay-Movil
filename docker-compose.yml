@@ -1,14 +1,28 @@
+name: easypay-movil
+
 services:
-  react-native:
+  app:
     build: .
-    container_name: react-native
+    container_name: easypay-movil-app
+    restart: unless-stopped
     working_dir: /app
-    volumes:
-      - .:/app
-    ports:
-      - "8081:8081"
-      - "19000:19000"
-      - "19001:19001"
-      - "19002:19002"
+    environment:
+      BROWSER: none
+      EXPO_NO_TELEMETRY: "1"
+      npm_config_cache: /tmp/npm-cache
     stdin_open: true
     tty: true
+    volumes:
+      - .:/app
+      - easypay_node_modules:/app/node_modules
+    ports:
+      - "8081:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('net').connect(8081,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))\""]
+      interval: 20s
+      timeout: 5s
+      retries: 15
+      start_period: 60s
+
+volumes:
+  easypay_node_modules:
